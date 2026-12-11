@@ -24,8 +24,7 @@ Symfony 8 library providing a Doctrine ORM trait for SEO meta fields — title, 
 - PHP ^8.5
 - Symfony ^8.0
 - Doctrine ORM ^3.0
-- `chamber-orchestra/view-bundle` ^8.0
-- `chamber-orchestra/file-bundle` (in consuming application, for image upload support)
+- `chamber-orchestra/file-bundle` ^8.2 (provides `#[UploadableProperty]`)
 
 ## Installation
 
