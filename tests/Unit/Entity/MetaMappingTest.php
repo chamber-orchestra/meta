@@ -100,4 +100,13 @@ final class MetaMappingTest extends TestCase
 
         self::assertSame($expectedFields, \array_keys($this->metadata->fieldMappings));
     }
+
+    public function testMetaImageUsesInstalledUploadableAttribute(): void
+    {
+        $attrs = (new \ReflectionProperty(MetaMappingTestEntity::class, 'metaImage'))->getAttributes();
+
+        self::assertCount(1, $attrs);
+        self::assertTrue(class_exists($attrs[0]->getName()), $attrs[0]->getName().' must be provided by a required package');
+        self::assertSame('metaImagePath', $attrs[0]->newInstance()->mappedBy);
+    }
 }

@@ -24,7 +24,7 @@
   ],
   "require": {
     "php": "^8.5",
-    "chamber-orchestra/view-bundle": "8.2.*",
+    "chamber-orchestra/file-bundle": "8.2.*",
     "doctrine/orm": "3.8.*",
     "symfony/http-foundation": "8.2.*"
   },
