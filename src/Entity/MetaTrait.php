@@ -75,11 +75,17 @@ trait MetaTrait
 
     public function getMeta(): array
     {
+        $description = $this->metaDescription;
+        // strip_tags also removes NUL bytes, even without markup.
+        if (null !== $description && (\str_contains($description, '<') || \str_contains($description, "\0"))) {
+            $description = \strip_tags($description);
+        }
+
         return [
             'pageTitle' => $this->title,
             'title' => $this->metaTitle,
             'image' => $this->metaImagePath,
-            'description' => null !== $this->metaDescription ? \strip_tags($this->metaDescription) : null,
+            'description' => $description,
             'keywords' => $this->metaKeywords,
         ];
     }

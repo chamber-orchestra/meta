@@ -136,6 +136,16 @@ final class MetaTraitTest extends TestCase
         self::assertArrayNotHasKey('robots', $entity->getMeta());
     }
 
+    public function testDescriptionMatchesStripTagsForPlainTextAndControlBytes(): void
+    {
+        $entity = $this->createEntity();
+        foreach (['', '0', 'Москва &amp; 東京 > 5', "foo\0bar", '1 < 2', "x\0<b>y</b>", 'a<!-- hidden -->b', '<incomplete'] as $text) {
+            $entity->setMetaDescription($text);
+            self::assertSame(\strip_tags($text), $entity->getMeta()['description']);
+            self::assertSame($text, $entity->getMetaDescription());
+        }
+    }
+
     public function testGetMetaStripsHtmlFromDescription(): void
     {
         $entity = $this->createEntity();
