@@ -11,6 +11,12 @@
 
 Symfony 8 library providing a Doctrine ORM trait for SEO meta fields — title, description, keywords, Open Graph image, and robots behaviour. Mix into any Doctrine entity with zero boilerplate.
 
+## 8.2.1 — Description handling
+
+Plain descriptions without markup or NUL bytes skip tag stripping. Descriptions containing markup or embedded NUL bytes still use the cleanup path. Continue escaping the result for its HTML output context.
+
+[Changes since v8.2.0](https://github.com/chamber-orchestra/meta/compare/v8.2.0...v8.2.1)
+
 ## Features
 
 - **`MetaTrait`** — adds SEO fields to any Doctrine entity via a single `use` statement
